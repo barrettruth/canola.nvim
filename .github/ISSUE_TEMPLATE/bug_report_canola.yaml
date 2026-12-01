@@ -26,7 +26,7 @@ body:
             This report targets the `canola` branch, the active
             non-backwards-compatible track
           required: true
-        - label: I ran the repro below with `branch = 'canola'` left intact
+        - label: I ran the repro below with `version = 'canola'` left intact
           required: true
 
   - type: textarea
@@ -69,24 +69,15 @@ body:
         Save the script below as `repro.lua`, edit only what you need to
         reproduce the bug, and run:
         ```
-        nvim -u repro.lua
+        NVIM_APPNAME=canola-branch-repro nvim -u repro.lua
         ```
-        Do not remove or change `branch = 'canola'`. That pin tells us this
-        issue is on the active canola track.
+        This uses vim.pack (Neovim 0.12+). Keep `version = 'canola'` to test
+        the redesigned branch.
       render: lua
       value: |
-        vim.env.LAZY_STDPATH = '.repro'
-        load(vim.fn.system('curl -s https://raw.githubusercontent.com/folke/lazy.nvim/main/bootstrap.lua'))()
-        require('lazy').setup({
-          spec = {
-            {
-              'barrettruth/canola.nvim',
-              branch = 'canola',
-              init = function()
-                vim.g.canola = {}
-              end,
-            },
-          },
-        })
+        vim.g.canola = {}
+        vim.pack.add({
+          { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim', version = 'canola' },
+        }, { confirm = false })
     validations:
       required: true

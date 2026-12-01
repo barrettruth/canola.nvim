@@ -674,7 +674,7 @@ M.print = function()
   add(md, '')
   add(md, '## Config')
   add(md, '')
-  add(md, 'Paste this into your plugin config after switching to `branch = "canola"`:')
+  add(md, 'Set this before loading the `canola` branch:')
   block(md, { 'vim.g.canola = ' .. serialize(out, 0) })
 
   if next(hook_map) then
@@ -831,7 +831,7 @@ M.print = function()
   add(md, '## Next Steps')
   add(md, '')
   local step = 1
-  add(md, step .. '. Switch your plugin manager entry to `branch = "canola"`')
+  add(md, step .. '. Select the `canola` branch (`version = "canola"` with `vim.pack`)')
   step = step + 1
   add(md, step .. '. Replace `require("oil").setup({...})` with the config above')
   if next(hook_map) then
