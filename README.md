@@ -8,12 +8,11 @@ https://github.com/user-attachments/assets/a1864956-ad7e-49c4-a7f9-e0ec8799da83
 
 ## Installation
 
-Swap `stevearc/oil.nvim` for `barrettruth/canola.nvim`. Everything else is
-identical — same module, same config, same keymaps, same
-`require('oil').setup(opts)`.
+Replace the URL in your oil.nvim plugin spec. Keep your existing
+`require('oil').setup(opts)` and keymaps.
 
 ```lua
-{ 'https://github.com/barrettruth/canola.nvim', opts = {} }
+{ 'https://forge.barrettruth.com/barrettruth/canola.nvim', opts = {} }
 ```
 
 The [`canola`](https://github.com/barrettruth/canola.nvim/tree/canola) branch

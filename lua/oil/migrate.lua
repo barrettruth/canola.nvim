@@ -661,6 +661,7 @@ end
 
 M.print = function()
   local out, hooks, removed, adapters, manual = M.generate()
+  local collection = '`https://forge.barrettruth.com/barrettruth/canola-collection`'
   local md = {}
   local hook_map = {}
   for _, h in ipairs(hooks) do
@@ -759,7 +760,7 @@ M.print = function()
         'end)',
       })
       add(md, '')
-      add(md, 'If your `is_hidden_file` was git-based, install `barrettruth/canola-collection`')
+      add(md, 'If your `is_hidden_file` was git-based, install ' .. collection)
       add(md, 'and enable canola-git:')
       block(md, {
         'vim.g.canola_git = {}',
@@ -783,7 +784,7 @@ M.print = function()
       add(md, 'canola does not support these config hooks directly.')
       add(md, 'If you relied on custom add/mv/rm behavior, migrate it manually.')
       add(md, 'If you only want git-aware hiding and the `git_status` column, install')
-      add(md, '`barrettruth/canola-collection` and enable canola-git:')
+      add(md, collection .. ' and enable canola-git:')
       block(md, {
         'vim.g.canola_git = {}',
         'vim.g.canola = { columns = { "git_status" } }',
@@ -795,7 +796,7 @@ M.print = function()
     add(md, '')
     add(md, '## Adapters')
     add(md, '')
-    add(md, 'Install `barrettruth/canola-collection` and configure:')
+    add(md, 'Install ' .. collection .. ' and configure:')
     add(md, '')
     for _, a in ipairs(adapters) do
       add(md, '- `' .. a .. '`')
