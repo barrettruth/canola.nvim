@@ -26,7 +26,7 @@ body:
             This report targets the `main` branch, the backwards-compatible oil
             track
           required: true
-        - label: I ran the repro below with `branch = 'main'` left intact
+        - label: I ran the repro below with `version = 'main'` left intact
           required: true
 
   - type: textarea
@@ -69,24 +69,15 @@ body:
         Save the script below as `repro.lua`, edit only what you need to
         reproduce the bug, and run:
         ```
-        nvim -u repro.lua
+        NVIM_APPNAME=canola-main-repro nvim -u repro.lua
         ```
-        Do not remove or change `branch = 'main'`. That pin tells us this issue
-        is on the backwards-compatible track.
+        This uses vim.pack (Neovim 0.12+). Keep `version = 'main'` to test
+        the Oil-compatible branch.
       render: lua
       value: |
-        vim.env.LAZY_STDPATH = '.repro'
-        load(vim.fn.system('curl -s https://raw.githubusercontent.com/folke/lazy.nvim/main/bootstrap.lua'))()
-        require('lazy').setup({
-          spec = {
-            {
-              'barrettruth/canola.nvim',
-              branch = 'main',
-              config = function()
-                require('oil').setup({})
-              end,
-            },
-          },
-        })
+        vim.pack.add({
+          { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim', version = 'main' },
+        }, { confirm = false })
+        require('oil').setup({})
     validations:
       required: true

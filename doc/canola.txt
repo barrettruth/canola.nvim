@@ -35,8 +35,13 @@ buckets, using the same buffer-editing workflow.
 ------------------------------------------------------------------------------
 QUICK START                                               *canola-quick-start*
 
-Install canola where oil.nvim used to be, then keep using your existing
-`require("oil").setup(opts)` configuration.
+With vim.pack (Neovim 0.12+): >lua
+    vim.pack.add({
+      'https://forge.barrettruth.com/barrettruth/canola.nvim',
+    })
+    require('oil').setup({})
+<
+Keep your existing Oil options and keymaps on this branch.
 
 Use a parent-directory key when you want a vinegar-style entry point: >lua
     vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
@@ -1606,8 +1611,11 @@ Windows:
 MIGRATING TO THE CANOLA BRANCH                              *canola-migration*
 
 The full `canola-migration` guide ships with the `canola` branch, not `main`.
-If you are reading this help file on `main`, switch your plugin manager entry
-to `branch = "canola"` and update the plugin before following the guide.
+To switch with |vim.pack|, replace the URL in your |vim.pack.add()| call with
+this spec, then update the plugin: >lua
+    { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim',
+      version = 'canola' }
+<
 
 You can run `:Oil --migrate` on `main` to generate a starting point from your
 current oil.nvim config. After switching branches, use these help topics:
@@ -1620,13 +1628,13 @@ current oil.nvim config. After switching branches, use these help topics:
 REMOVED OPTIONS                                     *canola-migration-removed*
 
 This section is documented on the `canola` branch as part of `:h
-canola-migration`. Switch to `branch = "canola"` and reopen that topic there.
+canola-migration`. Switch branches and reopen that topic there.
 
 ------------------------------------------------------------------------------
 RECIPES                                                       *canola-recipes*
 
-This section is documented on the `canola` branch. Switch to `branch =
-"canola"` to view the current canola recipes.
+This section is documented on the `canola` branch. See |canola-migration|
+for branch selection.
 
 ==============================================================================
 vim:tw=80:ts=2:ft=help:norl:syntax=help:

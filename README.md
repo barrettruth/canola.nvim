@@ -8,16 +8,18 @@ https://github.com/user-attachments/assets/a1864956-ad7e-49c4-a7f9-e0ec8799da83
 
 ## Installation
 
-Replace the URL in your oil.nvim plugin spec. Keep your existing
-`require('oil').setup(opts)` and keymaps.
+With `vim.pack` (Neovim 0.12+):
 
 ```lua
-{ 'https://forge.barrettruth.com/barrettruth/canola.nvim', opts = {} }
+vim.pack.add({
+  'https://forge.barrettruth.com/barrettruth/canola.nvim',
+})
+require('oil').setup({})
 ```
 
-The [`canola`](https://github.com/barrettruth/canola.nvim/tree/canola) branch
-has a redesigned configuration. It is not a drop-in replacement for oil.nvim. To
-use it, set `branch = 'canola'` and read `:help canola-migration`.
+On `main`, keep your existing Oil options and keymaps. The
+[`canola` branch](https://github.com/barrettruth/canola.nvim/tree/canola)
+uses a different configuration; see `:help canola-migration` before switching.
 
 ## Quick Start
 
