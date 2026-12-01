@@ -31,10 +31,12 @@ https://github.com/user-attachments/assets/e17fb611-acd9-464e-8a7e-c2a63d4e51a2
 
 ## Installation
 
-Install with your package manager of choice. Use the `canola` branch:
+With `vim.pack` (Neovim 0.12+):
 
 ```lua
-{ 'https://forge.barrettruth.com/barrettruth/canola.nvim', branch = 'canola' }
+vim.pack.add({
+  { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim', version = 'canola' },
+})
 ```
 
 ## Quick Start

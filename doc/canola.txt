@@ -35,6 +35,16 @@ same buffer-editing workflow.
 ------------------------------------------------------------------------------
 QUICK START                                               *canola-quick-start*
 
+With vim.pack (Neovim 0.12+): >lua
+    vim.pack.add({
+      {
+        src = 'https://forge.barrettruth.com/barrettruth/canola.nvim',
+        version = 'canola',
+      },
+    })
+<
+Set any `vim.g.canola` options before loading the plugin.
+
 Use a parent-directory key when you want a vinegar-style entry point: >lua
     vim.keymap.set("n", "-", "<CMD>Canola<CR>", { desc = "Open parent directory" })
 <
