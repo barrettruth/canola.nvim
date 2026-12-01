@@ -18,8 +18,8 @@ https://github.com/user-attachments/assets/e17fb611-acd9-464e-8a7e-c2a63d4e51a2
 - File preview in split/floating window
 - Extended-glob file-creation syntax
 - External adapters via
-  [canola-collection](https://github.com/barrettruth/canola-collection) (git,
-  SSH, trash, etc.)
+  [canola-collection](https://forge.barrettruth.com/barrettruth/canola-collection)
+  (git, SSH, trash, etc.)
 
 ## Requirements
 
@@ -34,7 +34,7 @@ https://github.com/user-attachments/assets/e17fb611-acd9-464e-8a7e-c2a63d4e51a2
 Install with your package manager of choice. Use the `canola` branch:
 
 ```lua
-{ 'https://github.com/barrettruth/canola.nvim', branch = 'canola' }
+{ 'https://forge.barrettruth.com/barrettruth/canola.nvim', branch = 'canola' }
 ```
 
 ## Quick Start
@@ -83,7 +83,7 @@ See `:help canola-migration` for the canonical re-mapping of every oil.nvim
 option to its canola equivalent.
 
 All adapters have been moved to
-[`canola-collection`](https://github.com/barrettruth/canola-collection).
+[`canola-collection`](https://forge.barrettruth.com/barrettruth/canola-collection).
 
 ## Documentation
 
